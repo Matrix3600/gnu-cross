@@ -8,13 +8,13 @@ on:
         required: true
         type: string
   push:
-    tags: ['u26-x64-*']
+    tags: ['u26-x64v3-*']
 
 permissions:
   contents: read
 
 env:
-  TOOLCHAIN_HOST_NAME: linux-x64
+  TOOLCHAIN_HOST_NAME: linux-x64v3
   CTNG_SOURCE_DIR: source-tarballs
 
 jobs:
