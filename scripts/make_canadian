@@ -223,7 +223,6 @@ function make_toolchain
 {
 	local HOST="$1"
 	local TARGET="$2"
-	local HOST_TOOLCHAIN_NAME="$3"
 
 	local src_dir="$CTNG_SOURCE_DIR"
 	if [ -z "$src_dir" ]; then
