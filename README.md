@@ -19,8 +19,8 @@ These [ready-to-use](https://github.com/Matrix3600/gnu-cross/releases) toolchain
 | armv7-unknown-linux-gnueabihf   | 6.1.193 | 2.47     | 16.2.0 | 2.44  | 2.42.1 |
 | i586-unknown-linux-gnu          | 6.1.193 | 2.47     | 16.2.0 | 2.44  | 2.42.1 |
 | i686-unknown-linux-gnu          | 6.1.193 | 2.47     | 16.2.0 | 2.44  | 2.42.1 |
-| loongarch32-unknown-linux-gnu   | 7.0.14  | 2.47     | 16.2.0 | 2.44  | 2.42.1 |
-| loongarch32-unknown-linux-gnusf | 7.0.14  | 2.47     | 16.2.0 | 2.44  | 2.42.1 |
+| loongarch32-unknown-linux-gnu   | 7.3.7   | 2.47     | 16.2.0 | 2.44  | 2.42.1 |
+| loongarch32-unknown-linux-gnusf | 7.3.7   | 2.47     | 16.2.0 | 2.44  | 2.42.1 |
 | loongarch64-unknown-linux-gnu   | 6.1.193 | 2.47     | 16.2.0 | 2.44  | 2.42.1 |
 | m68k-unknown-linux-gnu          | 6.1.193 | 2.47     | 16.2.0 | 2.44  | 2.42.1 |
 | microblazeel-xilinx-linux-gnu   | 6.1.193 | 2.47     | 16.2.0 | 2.44  | N/A    |

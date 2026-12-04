@@ -1,0 +1,17 @@
+diff --git a/packages/linux/7.3.7/chksum b/packages/linux/7.3.7/chksum
+new file mode 100644
+index 00000000..c131adfb
+--- /dev/null
++++ b/packages/linux/7.3.7/chksum
+@@ -0,0 +1,8 @@
++md5 linux-7.3.7.tar.xz 400e32ea882c5cd86ac1259aabab3e5c
++sha1 linux-7.3.7.tar.xz 9b07c03875fa3fb1839ce1edb1eb79eecce135ea
++sha256 linux-7.3.7.tar.xz c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d
++sha512 linux-7.3.7.tar.xz 059559fee90cab22a85530deb5c336633be7f710691bf242e05082d48820b8e56c9335cf2e0c87dbadf5fd562fd0c0a2aa2f539931129dc4437e53bf56ace0d6
++md5 linux-7.3.7.tar.gz 0c61236820004b71a0a7bae6066145a8
++sha1 linux-7.3.7.tar.gz 323812f0384bc5277f03a12c4011fa331cee3f64
++sha256 linux-7.3.7.tar.gz e0b8821b385349431eb69d0208e784a8df923bed49c29baf93470628b5310e0a
++sha512 linux-7.3.7.tar.gz f45dd00aa77a09f13a3500808517af979e54841b70912c47bee3e1873d4e6e9cf32aec626dde56944f4c0d9883c6fd7140f68add6cdf16a40c5bfd90acf0d556
+diff --git a/packages/linux/7.3.7/version.desc b/packages/linux/7.3.7/version.desc
+new file mode 100644
+index 00000000..e69de29b
