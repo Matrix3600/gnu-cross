@@ -11,5 +11,5 @@ gmp-*.tar.xz | https://ftpmirror.gnu.org/gmp
 isl-*.tar.xz | https://downloads.sourceforge.net/sourceforge/libisl
 libiconv-*.tar.gz | https://ftpmirror.gnu.org/libiconv
 linux-6.1.*.tar.xz | https://cdn.kernel.org/pub/linux/kernel/v6.x
-linux-7.0.*.tar.xz | https://cdn.kernel.org/pub/linux/kernel/v7.x
+linux-7.3.*.tar.xz | https://cdn.kernel.org/pub/linux/kernel/v7.x
 ncurses-*.tar.gz | https://invisible-mirror.net/archives/ncurses https://ftpmirror.gnu.org/ncurses
