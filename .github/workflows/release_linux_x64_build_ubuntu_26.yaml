@@ -1,4 +1,4 @@
-name: Release Linux x86-64 Ubuntu 26
+name: Release Linux x86-64, built on Ubuntu 26
 
 on:
   workflow_dispatch:
@@ -16,7 +16,7 @@ permissions:
 env:
   TOOLCHAIN_HOST: x86_64-unknown-linux-gnu
   TOOLCHAIN_HOST_NAME: linux-x64
-  TOOLCHAIN_HOST_NAME_V3: linux-x64v3
+  TOOLCHAIN_HOST_NAME_VN: "${{ env.TOOLCHAIN_HOST_NAME }}v3"
   CTNG_SOURCE_DIR: source-tarballs
 
 jobs:
@@ -60,14 +60,19 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  make-toolchains-v3:
-    name: Make native toolchains
+  make-toolchains-vn:
+    name: Make optimized toolchains
     runs-on: ubuntu-26.04
     needs: [pre-download, build-crosstool-ng]
     strategy:
       fail-fast: true
       matrix:
         target:
+          # x86_64-unknown-linux-gnu is required and used by the following job.
+          - powerpc-unknown-linux-gnu
+          - powerpcle-unknown-linux-gnu
+          - powerpc64-unknown-linux-gnu
+          - powerpc64le-unknown-linux-gnu
           - x86_64-unknown-linux-gnu
     steps:
       - name: Checkout
@@ -92,15 +97,15 @@ jobs:
       - name: Upload package
         uses: actions/upload-artifact@v7
         with:
-          name: "${{ env.TOOLCHAIN_HOST_NAME_V3 }}.${{ matrix.target }}"
+          name: "${{ env.TOOLCHAIN_HOST_NAME_VN }}.${{ matrix.target }}"
           path: "${{ env.TOOLCHAIN_HOST_NAME }}*.${{ matrix.target }}.tar.xz*"
           if-no-files-found: error
           retention-days: 1
 
   make-toolchains-v1:
-    name: Make toolchains
+    name: Make generic toolchains (v1)
     runs-on: ubuntu-26.04
-    needs: [pre-download, build-crosstool-ng, make-toolchains-v3]
+    needs: [pre-download, build-crosstool-ng, make-toolchains-vn]
     strategy:
       fail-fast: true
       matrix:
@@ -122,15 +127,15 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: crosstool-ng
-      - name: Download packages v3
+      - name: Download packages version n
         uses: actions/download-artifact@v8
         with:
-          pattern: "${{ env.TOOLCHAIN_HOST_NAME_V3 }}.*-*-*"
+          pattern: "${{ env.TOOLCHAIN_HOST_NAME_VN }}.*-*-*"
           merge-multiple: true
       - name: Build
         run: |
-          ls -l "$CTNG_SOURCE_DIR" | true
-          ls -l ${{ env.TOOLCHAIN_HOST_NAME }}*.*.tar.xz* | true
+          ls -l "$CTNG_SOURCE_DIR"
+          ls -l ${{ env.TOOLCHAIN_HOST_NAME }}*.*.tar.xz* || true
           scripts/make_canadian "${{ env.TOOLCHAIN_HOST }}" "${{ matrix.target }}"
       - name: Upload package
         uses: actions/upload-artifact@v7
@@ -145,7 +150,7 @@ jobs:
     runs-on: ubuntu-26.04
     permissions:
       contents: write
-    needs: [make-toolchains-v1, make-toolchains-v3]
+    needs: [make-toolchains-v1, make-toolchains-vn]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
