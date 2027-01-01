@@ -40,10 +40,10 @@ function main
 		exit 1
 	fi
 
-	if [ "$HOST" == "$TARGET" ]; then
-		echo "[ERROR] Target and host are identical." >&2
-		exit 1
-	fi
+#	if [ "$HOST" == "$TARGET" ]; then
+#		echo "[ERROR] Target and host are identical." >&2
+#		exit 1
+#	fi
 
 	HOST_TOOLCHAIN_NAME=""
 
