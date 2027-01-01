@@ -61,7 +61,7 @@ jobs:
           retention-days: 1
 
   make-toolchains-vn:
-    name: Make x86-64 level n toolchains
+    name: Make x86-64 level-n toolchains
     runs-on: ubuntu-26.04
     needs: [pre-download, build-crosstool-ng]
     strategy:
@@ -103,7 +103,7 @@ jobs:
           retention-days: 1
 
   make-toolchains-v1:
-    name: Make x86-64 generic toolchains
+    name: Make x86-64 baseline toolchains
     runs-on: ubuntu-26.04
     needs: [pre-download, build-crosstool-ng, make-toolchains-vn]
     strategy:
