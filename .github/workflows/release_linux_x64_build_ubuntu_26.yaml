@@ -151,11 +151,10 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: crosstool-ng
-      - name: Download packages version n
+      - name: Download level-n toolchain
         uses: actions/download-artifact@v8
         with:
-          pattern: "${{ env.TOOLCHAIN_HOST_NAME_VN }}.*-*-*"
-          merge-multiple: true
+          name: "${{ env.TOOLCHAIN_HOST_NAME_VN }}.${{ env.TOOLCHAIN_HOST }}"
       - name: Build
         run: |
           ls -l "$CTNG_SOURCE_DIR"
