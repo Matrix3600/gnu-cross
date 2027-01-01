@@ -10,7 +10,7 @@ on:
         required: true
         type: string
   push:
-    tags: ['u26-x64-*']
+    tags: ['u26-arm64-x64-*']
 
 permissions:
   contents: read

@@ -8,7 +8,7 @@ on:
         required: true
         type: string
   push:
-    tags: ['u26-x64v1-*']
+    tags: ['u26-x64-*']
 
 permissions:
   contents: read
