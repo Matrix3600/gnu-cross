@@ -16,8 +16,7 @@ permissions:
 env:
   TOOLCHAIN_HOST: x86_64-unknown-linux-gnu
   TOOLCHAIN_HOST_NAME: linux-x64
-env:
-  TOOLCHAIN_HOST_NAME_VN: "${{ env.TOOLCHAIN_HOST_NAME }}v3"
+  TOOLCHAIN_HOST_NAME_VN: linux-x64v3
   CTNG_SOURCE_DIR: source-tarballs
 
 jobs:
@@ -69,6 +68,7 @@ jobs:
       fail-fast: true
       matrix:
         target:
+          # x86_64-unknown-linux-gnu is required and used by the following job.
           - powerpc-unknown-linux-gnu
           - powerpcle-unknown-linux-gnu
           - powerpc64-unknown-linux-gnu
