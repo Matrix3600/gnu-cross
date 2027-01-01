@@ -16,7 +16,6 @@ permissions:
 env:
   TOOLCHAIN_HOST: x86_64-unknown-linux-gnu
   TOOLCHAIN_HOST_NAME: linux-x64
-  TOOLCHAIN_HOST_NAME_V1: linux-x64
   TOOLCHAIN_HOST_NAME_V3: linux-x64v3
   CTNG_SOURCE_DIR: source-tarballs
 
@@ -69,7 +68,7 @@ jobs:
       fail-fast: true
       matrix:
         target:
-          - mipsel-unknown-linux-gnu
+          - x86_64-unknown-linux-gnu
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -126,19 +125,18 @@ jobs:
       - name: Download packages v3
         uses: actions/download-artifact@v8
         with:
-          path: "."
           pattern: "${{ env.TOOLCHAIN_HOST_NAME_V3 }}.*-*-*"
           merge-multiple: true
       - name: Build
         run: |
-          ls -l "$CTNG_SOURCE_DIR"
-          ls -l "${{ env.TOOLCHAIN_HOST_NAME }}*.*.tar.xz*"
+          ls -l "$CTNG_SOURCE_DIR" | true
+          ls -l ${{ env.TOOLCHAIN_HOST_NAME }}*.*.tar.xz* | true
           scripts/make_canadian "${{ env.TOOLCHAIN_HOST }}" "${{ matrix.target }}"
       - name: Upload package
         uses: actions/upload-artifact@v7
         with:
-          name: "${{ env.TOOLCHAIN_HOST_NAME_V1 }}.${{ matrix.target }}"
-          path: "${{ env.TOOLCHAIN_HOST_NAME_V1 }}.${{ matrix.target }}.tar.xz*"
+          name: "${{ env.TOOLCHAIN_HOST_NAME }}.${{ matrix.target }}"
+          path: "${{ env.TOOLCHAIN_HOST_NAME }}.${{ matrix.target }}.tar.xz*"
           if-no-files-found: error
           retention-days: 1
 
